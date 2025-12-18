@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: duhigure-miryango-service
+spec:
+  selector:
+    app: duhigure-miryango
+  ports:
+  - port: 89
+    targetPort: 89
+    nodePort: 30085  # Add this line
+  type: NodePort    # Change from ClusterIP to NodePort

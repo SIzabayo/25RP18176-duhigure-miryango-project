@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - DUHIGURE MU MIRYANGO</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2d5f8b;
+            --secondary-color: #4a8c5a;
+            --accent-color: #e67e22;
+            --light-color: #f8f9fa;
+            --dark-color: #2c3e50;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f7fa;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+        }
+        
+        .sidebar {
+            background-color: var(--primary-color);
+            color: white;
+            min-height: calc(100vh - 56px);
+            padding: 20px 0;
+        }
+        
+        .sidebar .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            padding: 12px 20px;
+            margin: 5px 0;
+            transition: all 0.3s;
+        }
+        
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .sidebar .nav-link i {
+            width: 24px;
+            text-align: center;
+            margin-right: 10px;
+        }
+        
+        .dashboard-welcome {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        
+        .dashboard-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        
+        .family-card {
+            border-left: 5px solid var(--secondary-color);
+            margin-bottom: 15px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .family-card h5 {
+            color: var(--primary-color);
+        }
+        
+        .stats-card {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .stats-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(45, 95, 139, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin: 0 auto 15px;
+        }
+        
+        .stats-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .stats-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .form-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .progress-bar-custom {
+            background-color: var(--secondary-color);
+        }
+        
+        .back-to-home {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-to-home:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-home me-2"></i>DUHIGURE MU MIRYANGO
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Home
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Layout -->
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 px-0">
+                <div class="sidebar">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" data-section="dashboard">
+                                <i class="fas fa-tachometer-alt"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="families">
+                                <i class="fas fa-users"></i>My Families
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="register">
+                                <i class="fas fa-user-plus"></i>Register Family
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="system.html">
+                                <i class="fas fa-info-circle"></i>System Info
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10 p-4">
+                <!-- Dashboard Welcome -->
+                <div class="dashboard-welcome">
+                    <h3>Welcome to DUHIGURE MU MIRYANGO Dashboard</h3>
+                    <p class="mb-0">Manage your families, performance contracts, and track progress towards your family goals.</p>
+                </div>
+
+                <!-- Dashboard Section -->
+                <div id="dashboardSection">
+                    <!-- Statistics -->
+                    <div class="row mb-4">
+                        <div class="col-md-3 col-sm-6">
+                            <div class="dashboard-card stats-card">
+                                <div class="stats-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stats-number" id="dashFamilies">0</div>
+                                <div class="stats-label">My Families</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="dashboard-card stats-card">
+                                <div class="stats-icon">
+                                    <i class="fas fa-user-friends"></i>
+                                </div>
+                                <div class="stats-number" id="dashMembers">0</div>
+                                <div class="stats-label">Family Members</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="dashboard-card stats-card">
+                                <div class="stats-icon">
+                                    <i class="fas fa-tasks"></i>
+                                </div>
+                                <div class="stats-number" id="dashDuties">0</div>
+                                <div class="stats-label">Performance Duties</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="dashboard-card stats-card">
+                                <div class="stats-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="stats-number" id="dashProgress">0%</div>
+                                <div class="stats-label">Overall Progress</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Families -->
+                    <div class="dashboard-card">
+                        <h4 class="mb-3">Recent Families</h4>
+                        <div class="row" id="recentFamilies">
+                            <!-- Families will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My Families Section -->
+                <div id="familiesSection" class="d-none">
+                    <div class="dashboard-card">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="mb-0">My Families</h4>
+                            <button class="btn btn-primary" id="addFamilyBtn">
+                                <i class="fas fa-plus me-2"></i>Add New Family
+                            </button>
+                        </div>
+                        <div class="row" id="familiesList">
+                            <!-- Families will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Register Family Section -->
+                <div id="registerSection" class="d-none">
+                    <div class="form-container">
+                        <h3 class="mb-4">Register Your Family</h3>
+                        <p class="mb-4">Enter your family information to get started with the DUHIGURE MU MIRYANGO program</p>
+                        
+                        <form id="familyRegistrationForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="familyName" class="form-label">Family Name *</label>
+                                    <input type="text" class="form-control" id="familyName" placeholder="Enter your family name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="headOfFamily" class="form-label">Head of Family *</label>
+                                    <input type="text" class="form-control" id="headOfFamily" placeholder="Enter the head of family's name" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="sector" class="form-label">Sector *</label>
+                                    <select class="form-control" id="sector" required>
+                                        <option value="">Select your sector</option>
+                                        <option value="Kibungo" selected>Kibungo</option>
+                                        <option value="Karembo">Karembo</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="cell" class="form-label">Cell</label>
+                                    <input type="text" class="form-control" id="cell" placeholder="Enter your cell name">
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="village" class="form-label">Village</label>
+                                    <input type="text" class="form-control" id="village" placeholder="Enter your village name">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="phone" class="form-label">Contact Phone</label>
+                                    <input type="tel" class="form-control" id="phone" placeholder="Enter phone number">
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <label for="email" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="email" placeholder="Enter email address">
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save me-2"></i>Register Family
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary" id="cancelBtn">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">© 2024 DUHIGURE MU MIRYANGO - Kibungo Sector. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Family Performance Contract System</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navigation
+        document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = this.getAttribute('data-section');
+                showSection(section);
+                
+                // Update active nav
+                document.querySelectorAll('.sidebar .nav-link').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+
+        // Show section
+        function showSection(section) {
+            // Hide all sections
+            document.getElementById('dashboardSection').classList.add('d-none');
+            document.getElementById('familiesSection').classList.add('d-none');
+            document.getElementById('registerSection').classList.add('d-none');
+            
+            // Show requested section
+            document.getElementById(section + 'Section').classList.remove('d-none');
+            
+            // Load data for section
+            if (section === 'dashboard') {
+                loadDashboardData();
+            } else if (section === 'families') {
+                loadFamilies();
+            }
+        }
+
+        // Load dashboard data
+        async function loadDashboardData() {
+            try {
+                // Load statistics
+                const statsResponse = await fetch('/api/stats');
+                const stats = await statsResponse.json();
+                
+                document.getElementById('dashFamilies').textContent = stats.totalFamilies || 0;
+                document.getElementById('dashMembers').textContent = stats.totalMembers || 0;
+                document.getElementById('dashDuties').textContent = stats.totalDuties || 0;
+                
+                // Calculate progress
+                const completed = stats.dutyStatus?.Completed || 0;
+                const total = stats.totalDuties || 1;
+                const progress = Math.round((completed / total) * 100);
+                document.getElementById('dashProgress').textContent = progress + '%';
+                
+                // Load recent families
+                const familiesResponse = await fetch('/api/families');
+                const families = await familiesResponse.json();
+                
+                const recentFamiliesContainer = document.getElementById('recentFamilies');
+                recentFamiliesContainer.innerHTML = '';
+                
+                // Display first 3 families
+                families.slice(0, 3).forEach(family => {
+                    const progress = family.avg_progress || 0;
+                    recentFamiliesContainer.innerHTML += `
+                        <div class="col-md-4">
+                            <div class="family-card">
+                                <h5>${family.family_name}</h5>
+                                <p><strong>Sector:</strong> ${family.sector}</p>
+                                <p><strong>Head:</strong> ${family.head_of_family}</p>
+                                <p><strong>Members:</strong> ${family.member_count || 0}</p>
+                                <div class="progress mb-2">
+                                    <div class="progress-bar" style="width: ${progress}%">${progress}%</div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+            } catch (error) {
+                console.error('Failed to load dashboard data:', error);
+            }
+        }
+
+        // Load families
+        async function loadFamilies() {
+            try {
+                const response = await fetch('/api/families');
+                const families = await response.json();
+                
+                const familiesList = document.getElementById('familiesList');
+                familiesList.innerHTML = '';
+                
+                if (families.length === 0) {
+                    familiesList.innerHTML = `
+                        <div class="col-12 text-center py-5">
+                            <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                            <h4>No Families Registered</h4>
+                            <p class="text-muted">Start by registering your first family</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                families.forEach(family => {
+                    const progress = family.avg_progress || 0;
+                    familiesList.innerHTML += `
+                        <div class="col-md-4 mb-3">
+                            <div class="family-card">
+                                <h5>${family.family_name}</h5>
+                                <p><strong>Sector:</strong> ${family.sector}</p>
+                                <p><strong>Head of Family:</strong> ${family.head_of_family}</p>
+                                <p><strong>Members:</strong> ${family.member_count || 0}</p>
+                                <div class="progress mb-2">
+                                    <div class="progress-bar" style="width: ${progress}%">${progress}%</div>
+                                </div>
+                                ${family.contact_phone ? `<p><strong>Contact:</strong> ${family.contact_phone}</p>` : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+            } catch (error) {
+                console.error('Failed to load families:', error);
+            }
+        }
+
+        // Form submission
+        document.getElementById('familyRegistrationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const familyData = {
+                family_name: document.getElementById('familyName').value,
+                head_of_family: document.getElementById('headOfFamily').value,
+                sector: document.getElementById('sector').value,
+                cell: document.getElementById('cell').value,
+                village: document.getElementById('village').value,
+                contact_phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value
+            };
+            
+            try {
+                const response = await fetch('/api/families', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(familyData)
+                });
+                
+                if (response.ok) {
+                    alert('Family registered successfully!');
+                    document.getElementById('familyRegistrationForm').reset();
+                    showSection('families');
+                    loadFamilies();
+                } else {
+                    const error = await response.json();
+                    alert(`Error: ${error.error}`);
+                }
+            } catch (error) {
+                console.error('Registration failed:', error);
+                alert('Failed to register family. Please try again.');
+            }
+        });
+
+        // Navigation buttons
+        document.getElementById('addFamilyBtn').addEventListener('click', function() {
+            showSection('register');
+            document.querySelectorAll('.sidebar .nav-link').forEach(nav => {
+                nav.classList.remove('active');
+                if (nav.getAttribute('data-section') === 'register') {
+                    nav.classList.add('active');
+                }
+            });
+        });
+
+        document.getElementById('cancelBtn').addEventListener('click', function() {
+            showSection('families');
+            document.querySelectorAll('.sidebar .nav-link').forEach(nav => {
+                nav.classList.remove('active');
+                if (nav.getAttribute('data-section') === 'families') {
+                    nav.classList.add('active');
+                }
+            });
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDashboardData();
+        });
+    </script>
+</body>
+</html>

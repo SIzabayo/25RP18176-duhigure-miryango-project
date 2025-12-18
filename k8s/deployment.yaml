@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: duhigure-miryango
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: duhigure-miryango
+  template:
+    metadata:
+      labels:
+        app: duhigure-miryango
+    spec:
+      containers:
+        - name: duhigure-miryango
+          image: duhigure-miryango:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 89

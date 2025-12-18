@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DUHIGURE MU MIRYANGO - Family Performance Contract System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2d5f8b;
+            --secondary-color: #4a8c5a;
+            --accent-color: #e67e22;
+            --light-color: #f8f9fa;
+            --dark-color: #2c3e50;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            background-color: #f5f7fa;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary-color) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(45, 95, 139, 0.85), rgba(74, 140, 90, 0.85)), url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: #244a6d;
+            border-color: #244a6d;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            padding: 12px 30px;
+            font-weight: 600;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+        }
+        
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 10px 10px 0 0 !important;
+            padding: 15px 20px;
+        }
+        
+        .step-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 20px;
+        }
+        
+        .how-it-works .step {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .stats-card {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .stats-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(45, 95, 139, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin: 0 auto 15px;
+        }
+        
+        .stats-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .stats-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-home me-2"></i>DUHIGURE MU MIRYANGO
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">How It Works</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="system.html">System Info</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">Family Performance Contract System</h1>
+            <p class="hero-subtitle">
+                DUHIGURE MU MIRYANGO is a comprehensive program designed to strengthen family units in Kibungo sector through performance-based contracts and shared responsibilities.
+            </p>
+            <a href="dashboard.html" class="btn btn-success btn-lg me-3">
+                <i class="fas fa-users me-2"></i>Go to Dashboard
+            </a>
+            <a href="#how-it-works" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-play-circle me-2"></i>Learn More
+            </a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <!-- Statistics Section -->
+        <section id="stats" class="mb-5">
+            <h2 class="section-title">Program Statistics</h2>
+            <div class="row">
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="card stats-card">
+                        <div class="stats-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stats-number" id="totalFamilies">0</div>
+                        <div class="stats-label">Families Registered</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="card stats-card">
+                        <div class="stats-icon">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <div class="stats-number" id="totalMembers">0</div>
+                        <div class="stats-label">Family Members</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="card stats-card">
+                        <div class="stats-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stats-number" id="totalDuties">0</div>
+                        <div class="stats-label">Performance Duties</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="card stats-card">
+                        <div class="stats-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stats-number" id="avgProgress">0%</div>
+                        <div class="stats-label">Average Progress</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="mb-5">
+            <h2 class="section-title">About the Program</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <p>
+                        DUHIGURE MU MIRYANGO (which means "Family Performance Contracts" in Kinyarwanda) is an innovative initiative developed by Kibungo sector to strengthen family units and promote community development.
+                    </p>
+                    <p>
+                        The program recognizes that families are the foundation of society and that when families work together with clear goals and shared responsibilities, they can achieve remarkable progress in health, education, economic development, and social cohesion.
+                    </p>
+                    <h4>Key Objectives:</h4>
+                    <ul>
+                        <li>Strengthen family unity and cooperation</li>
+                        <li>Establish clear family goals and performance targets</li>
+                        <li>Promote shared responsibility among family members</li>
+                        <li>Track progress and celebrate achievements</li>
+                        <li>Support scalable expansion to other sectors and districts</li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Program Overview</h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">
+                                    <i class="fas fa-user-plus text-primary me-2"></i>Family Registration
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-tasks text-primary me-2"></i>Performance Contracts
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-chart-line text-primary me-2"></i>Progress Tracking
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-handshake text-primary me-2"></i>Shared Responsibilities
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-question-circle text-primary me-2"></i>Guidance & Support
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="mb-5">
+            <h2 class="section-title">How It Works</h2>
+            <div class="row how-it-works">
+                <div class="col-md-6 col-lg-4 step">
+                    <div class="step-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h4>1. Register Your Family</h4>
+                    <p>Sign up and enter your family information, including the head of family and location details.</p>
+                </div>
+                <div class="col-md-6 col-lg-4 step">
+                    <div class="step-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>2. Add Family Members</h4>
+                    <p>Record information about each family member, including their education, occupation, and role in the family.</p>
+                </div>
+                <div class="col-md-6 col-lg-4 step">
+                    <div class="step-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h4>3. Create Performance Contract</h4>
+                    <p>Define family-level goals and performance targets for the year.</p>
+                </div>
+                <div class="col-md-6 col-lg-4 step">
+                    <div class="step-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h4>4. Assign Duties</h4>
+                    <p>Assign specific responsibilities to family members to achieve the family's goals.</p>
+                </div>
+                <div class="col-md-6 col-lg-4 step">
+                    <div class="step-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4>5. Track Progress</h4>
+                    <p>Monitor progress throughout the year and celebrate achievements as you reach your goals.</p>
+                </div>
+                <div class="col-md-6 col-lg-4 step">
+                    <div class="step-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h4>6. Get Support</h4>
+                    <p>Access guidance from Intore mu Ikoranabuhanga and administrative authorities when needed.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="mb-5 text-center">
+            <div class="card bg-primary text-white">
+                <div class="card-body p-5">
+                    <h3 class="card-title mb-4">Ready to Transform Your Family?</h3>
+                    <p class="card-text mb-4">Join thousands of families in Kibungo sector who are achieving their goals through the DUHIGURE MU MIRYANGO program.</p>
+                    <a href="dashboard.html" class="btn btn-light btn-lg">
+                        <i class="fas fa-play-circle me-2"></i>Start Your Family's Journey
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-3">DUHIGURE MU MIRYANGO</h4>
+                    <p>Family Performance Contract System strengthening family units through shared goals and responsibilities.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="system.html">System Info</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-3">Program</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#about">About DUHIGURE</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5 class="mb-3">Follow Us</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#"><i class="fab fa-twitter me-2"></i>Twitter / X</a></li>
+                        <li><a href="#"><i class="fab fa-facebook me-2"></i>Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-0 mb-4" style="border-color: #555;">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">© 2024 DUHIGURE MU MIRYANGO - Kibungo Sector. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Family Performance Contract System | <a href="http://www.duhigure.rw" class="text-white">www.duhigure.rw</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Load statistics
+        async function loadStatistics() {
+            try {
+                const response = await fetch('/api/stats');
+                if (response.ok) {
+                    const stats = await response.json();
+                    
+                    document.getElementById('totalFamilies').textContent = stats.totalFamilies || 0;
+                    document.getElementById('totalMembers').textContent = stats.totalMembers || 0;
+                    document.getElementById('totalDuties').textContent = stats.totalDuties || 0;
+                    
+                    // Calculate average progress
+                    const completed = stats.dutyStatus?.Completed || 0;
+                    const total = stats.totalDuties || 1;
+                    const avgProgress = Math.round((completed / total) * 100);
+                    document.getElementById('avgProgress').textContent = avgProgress + '%';
+                }
+            } catch (error) {
+                console.log('Failed to load statistics');
+            }
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStatistics();
+        });
+    </script>
+</body>
+</html>
